@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=BJCree:wght@400;500;600;700&family=Changa+One:ital@0;1&family=Cinzel:wght@400..900&family=Dancing+Script:wght@400..700&family=Lobster+Two&family=Momo+Signature&family=Pacifico&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+DE+SAS:wght@100..400&family=Playwrite+NO:wght@100..400&family=Satisfy&family=Sekuya&display=swap" rel="stylesheet">
+    <title>Amor</title>
+    <link rel="icon" href="https://tse1.mm.bing.net/th/id/OIP.h_1LbtKS4U5-Dgl3hdMtcAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+</head>
+<style>
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      .container {
+        flex-direction: column;
+      }
+    }
+
+    body {
+        background: linear-gradient(rgb(231, 56, 86),pink);
+        height: 1000px;
+    }
+
+    h1 {
+        text-align: center;
+        border: 2px solid yellow;
+        border-radius: 20px;
+        margin-left: 100px ;
+        margin-right: 100px ;
+    }
+
+    div {
+        text-align: center;
+    }
+
+      .grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .box {
+      background: #ff4949;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    .box span {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+    .label {
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    h3 {
+        text-align: center;
+        margin-left: 100px ;
+        margin-right: 100px ;  
+        font-family: "Momo Signature", cursive;
+        font-size: 30px;
+    }
+
+    h4 {
+        text-align: center;
+        text-decoration: underline rgb(85, 0, 0);
+        font-size: 25px;
+    }
+
+    h5 {
+        color: white;
+        text-align: center;
+        font-size: 30px;
+        text-decoration:  red;
+    }
+
+</style>
+<main>
+<body>
+    <h1>Você Sabia que falta...</h1>
+    <br>
+    <br>
+    <br> 
+    <div class="grid">
+    <div class="box"><span id="anos">0</span><div class="label">Anos</div></div>
+    <div class="box"><span id="meses">0</span><div class="label">Meses</div></div>
+    <div class="box"><span id="dias">0</span><div class="label">Dias</div></div>
+    <div class="box"><span id="horas">0</span><div class="label">Horas</div></div>
+    <div class="box"><span id="minutos">0</span><div class="label">Minutos</div></div>
+    <div class="box"><span id="segundos">0</span><div class="label">Segundos</div></div>
+    </div>
+    <br>
+    <br>
+    <br>
+    <h3>Para seus 18 Anos!!</h3>
+    <br>
+    <br>
+    <h4>O tempo pode ser bastante mas não vou desistir de Você,Vou esperar</h4>
+    <br>
+    <br>
+    <br>
+    <a href="index3.html"><h5>Clique para a mágica!</h5></a>
+
+    
+
+
+
+
+
+    <script>
+          const dataAlvo = new Date("Feb 12, 2030 00:00:00").getTime();
+
+    const intervalo = setInterval(() => {
+      const agora = new Date().getTime();
+      let distancia = dataAlvo - agora;
+
+      if (distancia < 0) {
+        clearInterval(intervalo);
+        document.querySelector(".grid").innerHTML = "<h2>Feliz aniversário!</h2>";
+        return;
+      }
+
+      const anos = Math.floor(distancia / (1000 * 60 * 60 * 24 * 365));
+      distancia %= (1000 * 60 * 60 * 24 * 365);
+
+      const meses = Math.floor(distancia / (1000 * 60 * 60 * 24 * 30));
+      distancia %= (1000 * 60 * 60 * 24 * 30);
+
+      const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+      distancia %= (1000 * 60 * 60 * 24);
+
+      const horas = Math.floor(distancia / (1000 * 60 * 60));
+      distancia %= (1000 * 60 * 60);
+
+      const minutos = Math.floor(distancia / (1000 * 60));
+      distancia %= (1000 * 60);
+
+      const segundos = Math.floor(distancia / 1000);
+
+      // Atualiza os quadrados
+      document.getElementById("anos").textContent = anos;
+      document.getElementById("meses").textContent = meses;
+      document.getElementById("dias").textContent = dias;
+      document.getElementById("horas").textContent = horas;
+      document.getElementById("minutos").textContent = minutos;
+      document.getElementById("segundos").textContent = segundos;
+    }, 1000);
+    </script>
+</body>
+</main>
+</html>
